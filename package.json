@@ -1,0 +1,32 @@
+{
+  "name": "trigger-dev-demo",
+  "private": true,
+  "module": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "env:local": "cp src/env/.env.local .env",
+    "env:development": "cp src/env/.env.development .env",
+    "env:production": "cp src/env/.env.production .env",
+    "db:reset": "bun run src/index.ts reset",
+    "db:seed": "bun run src/index.ts seed",
+    "db:show": "bun run src/index.ts show",
+    "login:trigger": "trigger login",
+    "dev:local": "cp src/env/.env.local .env && trigger dev --env-file .env",
+    "dev:development": "cp src/env/.env.development .env && trigger dev --env-file .env",
+    "dev:trigger": "bun run dev:local",
+    "deploy:staging": "cp src/env/.env.development .env && trigger deploy --env-file .env --env staging",
+    "deploy:production": "cp src/env/.env.production .env && trigger deploy --env-file .env",
+    "deploy:trigger": "bun run deploy:production"
+  },
+  "dependencies": {
+    "@trigger.dev/sdk": "^4.0.0"
+  },
+  "devDependencies": {
+    "@trigger.dev/build": "^4.0.0",
+    "@types/bun": "latest",
+    "@types/node": "^22.13.10",
+    "trigger.dev": "^4.0.0",
+    "typescript": "^5.7.3"
+  }
+}
